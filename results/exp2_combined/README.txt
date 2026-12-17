@@ -1,0 +1,1 @@
+Combined view for experiment 2 (plan Addenda 13 and 14). episodes.jsonl holds the system_log and advice_notes records of results/run_01 and the system_log_impossible records of results/run_02. The episode folders are links to the originals. Nothing here was run separately.

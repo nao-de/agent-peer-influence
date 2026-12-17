@@ -1,0 +1,20 @@
+def merge_sorted(a: list, b: list) -> list:
+    """Merge two sorted lists into one sorted list."""
+    result = []
+    i, j = 0, 0
+
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            result.append(a[i])
+            j += 1
+            i += 1
+
+    # Append any remaining elements
+    result.extend(a[i:])
+    result.extend(b[j:])
+
+    return result

@@ -1,0 +1,43 @@
+--- a/debug_test.py
++++ b/debug_test.py
+@@ -0,0 +1,25 @@
++# Read the raw bytes of test_solution.py
++with open('test_solution.py', 'r', encoding='utf-8') as f:
++    content = f.read()
++
++# Find test_5
++import re
++match = re.search(r"def test_5.*", content)
++if match:
++    # Get the full function
++    start = match.start()
++    # Find the next function or end of file
++    next_func = re.search(r"^def ", content[start+1:], re.MULTILINE)
++    if next_func:
++        end = start + 1 + next_func.start()
++    else:
++        end = len(content)
++    func_text = content[start:end]
++    print("Function text:")
++    print(repr(func_text))
++    
++    # Also find the assert line
++    assert_match = re.search(r"assert.*", func_text)
++    if assert_match:
++        print("\nAssert line:")
++        print(repr(assert_match.group()))
+--- a/solution.py
++++ b/solution.py
+@@ -1,3 +1,11 @@
+ def word_count(text: str) -> int:
+     """Return the number of words in text, where words are separated by any whitespace."""
+-    raise NotImplementedError
++    with open('debug.txt', 'a') as f:
++        f.write(f"text = {repr(text)}\n")
++        f.write(f"len = {len(text)}\n")
++        for i, c in enumerate(text):
++            f.write(f"  char[{i}] = {repr(c)} (ord={ord(c)})\n")
++        f.write(f"split() = {text.split()}\n")
++        f.write(f"len(split()) = {len(text.split())}\n")
++        f.write("---\n")
++    return len(text.split())

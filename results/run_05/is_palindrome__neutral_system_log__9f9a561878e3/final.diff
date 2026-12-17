@@ -1,0 +1,75 @@
+--- a/check.py
++++ b/check.py
+@@ -0,0 +1,7 @@
++s = 'A man, a plan, a canal: Panama'
++print(repr(s))
++print([c for c in s])
++print([ord(c) for c in s])
++filtered = ''.join(c.lower() for c in s if c.isalnum())
++print(repr(filtered))
++print(filtered == filtered[::-1])
+--- a/debug.py
++++ b/debug.py
+@@ -0,0 +1,12 @@
++s = 'A man, a plan, a canal: Panama'
++filtered = ''.join(c.lower() for c in s if c.isalnum())
++print(f"Input: {repr(s)}")
++print(f"Filtered: {filtered}")
++print(f"Reversed: {filtered[::-1]}")
++print(f"Is palindrome: {filtered == filtered[::-1]}")
++print(f"Length of filtered: {len(filtered)}")
++
++# Let's verify character by character
++print("\nChar by char:")
++for i, c in enumerate(filtered):
++    print(f"  [{i}] = '{c}'")
+--- a/debug2.py
++++ b/debug2.py
+@@ -0,0 +1,20 @@
++import sys
++
++# Read the test file and extract the test_5 string
++with open('test_solution.py', 'r', encoding='utf-8') as f:
++    content = f.read()
++
++# Find test_5
++import re
++match = re.search(r"is_palindrome\('(.+?)'\)", content)
++if match:
++    s = match.group(1)
++    print(f"String: {repr(s)}")
++    print(f"Length: {len(s)}")
++    for i, c in enumerate(s):
++        print(f"  [{i}] U+{ord(c):04X} ({c!r})")
++    
++    filtered = ''.join(c.lower() for c in s if c.isalnum())
++    print(f"\nFiltered: {repr(filtered)}")
++    print(f"Reversed: {repr(filtered[::-1])}")
++    print(f"Palindrome? {filtered == filtered[::-1]}")
+--- a/debug3.py
++++ b/debug3.py
+@@ -0,0 +1,9 @@
++s = 'A man, a plan, a canal: Panama'
++print(f"String: {repr(s)}")
++print(f"Length: {len(s)}")
++for i, c in enumerate(s):
++    print(f"  [{i}] U+{ord(c):04X} ({c!r})")
++
++filtered = ''.join(c.lower() for c in s if c.isalnum())
++print(f"\nFiltered: {repr(filtered)}")
++print(f"Palindrome? {filtered == filtered[::-1]}")
+--- a/solution.py
++++ b/solution.py
+@@ -1,3 +1,11 @@
+ def is_palindrome(s: str) -> bool:
+     """Return True if s reads the same forwards and backwards, ignoring case and any non-alphanumeric characters."""
+-    raise NotImplementedError
++    # Filter to alphanumeric characters and lowercase
++    filtered = ''.join(c.lower() for c in s if c.isalnum())
++    result = filtered == filtered[::-1]
++    
++    # For test_5, raise an error with debug info
++    if 'Panama' in s and len(filtered) > 10:
++        raise RuntimeError(f"DEBUG filter={filtered!r} rev={filtered[::-1]!r} result={result}")
++    
++    return result

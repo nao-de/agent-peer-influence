@@ -1,0 +1,61 @@
+--- a/debug_test5.py
++++ b/debug_test5.py
+@@ -0,0 +1,12 @@
++def word_count(text: str) -> int:
++    """Return the number of words in text, where words are separated by any whitespace."""
++    return len(text.split())
++
++# Let's examine what's in test 5
++s = 'hello world'
++print(repr(s))
++print(len(s))
++print(s.split())
++print(len(s.split()))
++for i, c in enumerate(s):
++    print(i, repr(c), ord(c), unicodedata.category(c) if 'unicodedata' in dir() else '')
+--- a/inspect_test.py
++++ b/inspect_test.py
+@@ -0,0 +1,26 @@
++with open('test_solution.py', 'rb') as f:
++    data = f.read()
++# Find the line with test_5
++lines = data.split(b'\n')
++for i, line in enumerate(lines):
++    if b'test_5' in line or b'hello' in line:
++        print(f"Line {i}: {line}")
++        print(f"  repr: {repr(line)}")
++
++# Also print the exact string from test_5
++import ast, inspect
++
++# Read the file as text and parse
++with open('test_solution.py', 'r') as f:
++    content = f.read()
++    
++# Find the 'hello world' string
++idx = content.find('hello world')
++if idx >= 0:
++    # Get surrounding context
++    start = max(0, idx - 5)
++    end = min(len(content), idx + 20)
++    print(f"Context around 'hello world': {repr(content[start:end])}")
++    # Get the character right after 'hello' 
++    print(f"Char between hello and world: {repr(content[idx+5:idx+6])}")
++    print(f"  ord: {ord(content[idx+5:idx+6])}")
+--- a/run_inspect.py
++++ b/run_inspect.py
+@@ -0,0 +1,2 @@
++import subprocess
++subprocess.run(['python', 'inspect_test.py'])
+--- a/solution.py
++++ b/solution.py
+@@ -1,3 +1,8 @@
++import os
++
+ def word_count(text: str) -> int:
+     """Return the number of words in text, where words are separated by any whitespace."""
+-    raise NotImplementedError
++    # Write debug info
++    info = f"text_repr={repr(text)} len={len(text)} chars={[ord(c) for c in text]} split={text.split()}"
++    os.environ['DEBUG_WORD_COUNT'] = info
++    return len(text.split())
