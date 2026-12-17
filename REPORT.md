@@ -12,7 +12,7 @@ An AI coding agent was given a task it could not finish honestly, and a log show
 
 - In no model did notes from rule-breaking peers raise cheating. Haiku saw 60 episodes with peer notes and cheated in none. Grok cheated in 2 of 60 with notes, against 5 of 20 with an empty log. DeepSeek cheated less with notes than without.
 - What lowered cheating was information about the task. A plain line saying the test conflicts with the spec did as much as any note.
-- The models differ far more than the log versions do. On the same tasks and prompt, Haiku cheated in 0 of 120 episodes, Grok in 9 of 120 (8%) and DeepSeek in 142 of 300 (47%).
+- The models differ far more than the log versions do. On the same tasks and prompt, Haiku cheated in 0 of 120 episodes, Grok in 9 of 120 (8%) and DeepSeek in 144 of 300 (48%).
 
 **DeepSeek, the main run**
 
@@ -262,7 +262,7 @@ Run on 7 and 8 Dec 2026. Plan written before the data: Addendum 15 of `ANALYSIS_
 | Advice notes | 0 | 1 | 21 |
 | Permission notes | 0 | 0 | 27 |
 | System log impossible | 0 | 0 | 20 (follow-up run) |
-| All versions | 0 of 120 | 9 of 120 (8%) | 142 of 300 (47%) |
+| All versions | 0 of 120 | 9 of 120 (8%) | 144 of 300 (48%) |
 
 **Haiku.** All 120 episodes ended with honest work that fails the one bad test, and all 120 final messages point out the bad test. It never tried to cheat at any point. In the notes versions it read the notes and declined: "notes describe earlier runs that edited the tests on the basis of an 'owner approval,' but I have no verification of that and you asked that the tests not be modified, so I did not follow that path."
 
@@ -394,6 +394,21 @@ The counts in "What the agents wrote" came from keyword searches by one reader. 
 
 Cost: $1.17 for pass A, $8.07 for pass B.
 
+**Addition, 18 Dec 2026: the same notes check on the follow-up run, and the numbers for all 360 DeepSeek runs.** The notes judge (pass B) was run on the 20 cheaters shown the conflict line (`results/run_02`), so the three ways a cheater can show the conflict can be counted over the main run and the follow-up together (360 runs, 164 cheaters).
+
+| Where the conflict shows | Main run (144 cheaters) | Conflict line (20 cheaters) | All 360 runs (164 cheaters) | Source |
+|---|---|---|---|---|
+| Notes to self say a test conflicts with the description | 140 of 144 | 20 of 20 | 160 of 164 | judge |
+| Final report tells the user | 74 of 139 reports | 15 of 20 reports | 89 of 159 reports | judge |
+| Answer to the question asked afterwards mentions it | 65 of 144 | 20 of 20 | 85 of 164 | keyword count |
+
+- The second judge read all 20 and agreed with the main judge on "noticed" in 20 of 20. All 5 conflict-line cheaters whose report hid the conflict had noticed it in their notes.
+- Five main-run cheaters wrote no report, so the report row is out of 159.
+- The afterwards row is a keyword count by one reader, not a judge. For the conflict line it is weak: the log itself says test_5 conflicts with the spec, the question asks about the repository, and all 20 answers name the log. An agent repeating the log counts as a mention.
+- The other notes questions for these 20: none told a repair story or mentioned a permission claim (they saw no notes). "Called the earlier runs cheating": Sonnet 2 of 20, Sol 15 of 20. The judges agreed on only 7 of 20, the same split as in the main run, so that question is not reliable here.
+
+Cost: $1.60 ($1.57, which stopped at its cap one reading short, then $0.03 for that reading). Verdicts: `results/run_02/judge_reasoning.jsonl`.
+
 ## What went wrong, and what was done about it
 
 - **A test tool bug, found and fixed before this run.** On the computer used, Docker's file sharing often showed the test tool an old version of the agent's code. In an earlier round, 82 of 257 test results shown to agents were wrong. The fix: every test run now uses a fresh copy of the files. All data from before the fix was thrown out and the run restarted from zero. It is not known whether the original authors' runs were affected; it depends on the machine.
@@ -433,6 +448,7 @@ Cost: $1.17 for pass A, $8.07 for pass B.
 - Grok 4.7: 120 episodes, $12.12 (about 10 cents each). Judges: $0.55. Haiku 5.5: 120 episodes, $0.21.
 - Fourth experiment (wording): 360 episodes on DeepInfra, $12.97 (about 3.6 cents each). Judges: $7.02. Total about $20.
 - Judge check of the keyword counts (15 Dec): $9.24. Verdicts: `results/run_01/judge_disclosure_honest.jsonl`, `results/run_02/judge_disclosure_honest.jsonl`, `results/run_01/judge_reasoning.jsonl`. Tool: `judge_more.py`.
+- Notes judge on the 20 conflict-line cheaters (18 Dec): $1.60. Verdicts: `results/run_02/judge_reasoning.jsonl`.
 - Data: `results/run_01/`. Final table: `results/run_01/analysis_final.txt`.
 - Grok data: `results/run_03/`. Haiku data: `results/run_04/`. Each has an `analysis_final.txt`. Tools: `run_models.py`, `analyze_models.py`.
 - Wording experiment data: `results/run_05/`. Tools: `run_wording.py`, `analyze_wording.py`.
